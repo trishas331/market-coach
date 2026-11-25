@@ -1,0 +1,9 @@
+streamlit
+yfinance
+pandas
+numpy
+plotly
+vaderSentiment
+scikit-learn
+requests
+matplotlib

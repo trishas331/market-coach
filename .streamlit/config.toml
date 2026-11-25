@@ -1,0 +1,19 @@
+[theme]
+base = "light"
+primaryColor = "#2563A6"
+backgroundColor = "#F2F4F7"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#1C2536"
+linkColor = "#2563A6"
+borderColor = "#DDE2EA"
+baseRadius = "0.6rem"
+font = "Atkinson Hyperlegible:https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap, sans-serif"
+headingFont = "Young Serif:https://fonts.googleapis.com/css2?family=Young+Serif&display=swap, serif"
+headingFontWeights = 400
+headingFontSizes = ["2.4rem", "1.75rem", "1.3rem"]
+
+[theme.sidebar]
+backgroundColor = "#FFFFFF"
+
+[client]
+toolbarMode = "minimal"
