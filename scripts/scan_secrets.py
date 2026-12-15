@@ -3,6 +3,9 @@
     python scripts/scan_secrets.py            # run from the repo root
 
 It reports:
+Only files that git would publish are scanned (git-ignored files such as
+virtual environments and data/ are skipped), plus every commit in history.
+
   HIGH   - things that look like real credentials (API keys, tokens, private keys,
            hard-coded passwords) and sensitive files that were ever committed
   MEDIUM - email addresses (personal info, not a secret, but public once pushed)
@@ -53,9 +56,26 @@ def scan_text(text, where, findings):
                     findings.append(("MEDIUM", label, where(lineno), m.group(0)))
 
 
+def _tracked_or_publishable(root):
+    """Files git would publish: tracked + untracked-but-not-ignored. None if not a git repo."""
+    if not (root / ".git").exists():
+        return None
+    out = subprocess.run(["git", "ls-files", "-co", "--exclude-standard"], cwd=root,
+                         capture_output=True, text=True, errors="ignore").stdout
+    return [root / line for line in out.splitlines() if line.strip()]
+
+
+def _skip(rel_parts):
+    return any(part in SKIP_DIRS or part.startswith((".venv", "venv")) or part == "site-packages"
+               for part in rel_parts)
+
+
 def scan_tree(root, findings):
-    for p in root.rglob("*"):
-        if p.is_dir() or any(part in SKIP_DIRS for part in p.relative_to(root).parts):
+    files = _tracked_or_publishable(root)
+    if files is None:
+        files = [p for p in root.rglob("*") if p.is_file()]
+    for p in files:
+        if not p.is_file() or _skip(p.relative_to(root).parts):
             continue
         rel = str(p.relative_to(root))
         if p.stat().st_size > 2_000_000:

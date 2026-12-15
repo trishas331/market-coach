@@ -22,3 +22,15 @@ def test_placeholders_are_not_flagged(tmp_path):
     (tmp_path / "a.py").write_text('SEC = "Your Name your_email@example.com"\npassword = "<your password>"\n')
     out = subprocess.run([sys.executable, str(SCANNER), str(tmp_path)], capture_output=True, text=True)
     assert out.returncode == 0
+
+
+def test_ignored_virtualenvs_are_skipped(tmp_path):
+    def run(*a):
+        subprocess.run(a, cwd=tmp_path, check=True, capture_output=True)
+    run("git", "init", "-q")
+    (tmp_path / ".gitignore").write_text(".venv*/\n")
+    lib = tmp_path / ".venv-1" / "lib"
+    lib.mkdir(parents=True)
+    (lib / "pkg.py").write_text('author = "someone' + '@' + 'realmail.com"\n')
+    out = subprocess.run([sys.executable, str(SCANNER), str(tmp_path)], capture_output=True, text=True)
+    assert "realmail" not in out.stdout
