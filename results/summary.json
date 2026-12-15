@@ -1,0 +1,64 @@
+{
+  "generated_at": "2026-12-15 14:03",
+  "data": {
+    "price_source": "Yahoo Finance (yfinance)",
+    "price_start": "2014-01-02",
+    "price_end": "2026-12-15"
+  },
+  "settings": {
+    "universe_size": 40,
+    "horizon_days": 21,
+    "top_k": 5,
+    "cost_bps": 10,
+    "ma_days": 200,
+    "market": "SPY",
+    "biotech": "XBI",
+    "estimation_window": [
+      -250,
+      -31
+    ],
+    "min_train_years": 2
+  },
+  "backtest_sample": {
+    "n_rows": "4722",
+    "n_stocks": "40",
+    "n_periods": "119",
+    "first_signal": "2017-01-03 00:00:00",
+    "last_exit": "2026-12-14 00:00:00",
+    "share_up": "0.5876747141041931"
+  },
+  "insider_data": {
+    "n_purchases": "862",
+    "first_filing": "2014-01-23 00:00:00",
+    "last_filing": "2026-02-25 00:00:00"
+  },
+  "beat_market": {
+    "n": 4722.0,
+    "model_accuracy": 0.49915290131300294,
+    "majority_baseline": 0.5095298602287166,
+    "ma_rule_accuracy": 0.5156713257094452,
+    "auc": 0.4978533085823151
+  },
+  "event_counts": {
+    "approvals_raw": "595",
+    "approvals_in_price_window": "121",
+    "events_after_merging_same_day": "120",
+    "dropped_overlapping": "6",
+    "events_clean": "114",
+    "events_with_enough_history": "110",
+    "first_event": "2014-03-13 00:00:00",
+    "last_event": "2026-09-25 00:00:00"
+  },
+  "findings": [
+    "After 10 bps one-way costs, the model portfolio's Sharpe ratio was 0.71 (CAGR 20.70%). The best baseline by Sharpe was **200-day moving-average rule** at 1.16 (CAGR 18.74%). **The model did not beat the best baseline.**",
+    "Model minus Equal-weight all, monthly rebalance: 0.34% per month on average; the 95% interval includes zero, so the difference is not statistically distinguishable from zero (p = 0.533, 119 months).",
+    "Model minus Equal-weight buy-and-hold: 0.32% per month on average; the 95% interval includes zero, so the difference is not statistically distinguishable from zero (p = 0.576, 119 months).",
+    "Model minus 200-day moving-average rule: 0.39% per month on average; the 95% interval includes zero, so the difference is not statistically distinguishable from zero (p = 0.555, 119 months).",
+    "Model minus SPY buy-and-hold: 0.74% per month on average; the 95% interval includes zero, so the difference is not statistically distinguishable from zero (p = 0.187, 119 months).",
+    "Direction of the next 21-day return: the model was right 56.33% of the time; simply predicting \"up\" every time was right 58.80%.",
+    "Forecast error (MAE): model 6.409% vs random walk 6.365%; average monthly difference 0.043%: the 95% interval includes zero, so the model does not beat the random walk.",
+    "Beat-the-market classifier: AUC 0.498 (0.500 = no skill); accuracy 49.92% vs 50.95% for always guessing the more common outcome.",
+    "FDA approvals, days 0 to +1 vs SPY: mean abnormal return 0.10% (95% CI -0.31% to 0.51%, N = 110); the 95% interval includes zero, so the difference is not statistically distinguishable from zero.",
+    "FDA approvals, days 0 to +1 vs XBI: mean abnormal return 0.02% (95% CI -0.41% to 0.45%, N = 110); the 95% interval includes zero, so the difference is not statistically distinguishable from zero."
+  ]
+}

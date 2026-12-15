@@ -94,6 +94,19 @@ def parse_fda(payload, ticker, since):
     return rows
 
 
+def _fda_key():
+    """Optional openFDA API key from an env var or Streamlit secrets (never hard-coded)."""
+    import os
+    key = os.environ.get("OPENFDA_API_KEY")
+    if not key:
+        try:
+            import streamlit as st
+            key = st.secrets.get("OPENFDA_API_KEY")
+        except Exception:
+            key = None
+    return key
+
+
 def recent_approvals(ticker, days_back=180):
     """Brand-new FDA drug approvals for this company in the last `days_back` days."""
     fda_name = SPONSORS[ticker][1]
@@ -103,6 +116,8 @@ def recent_approvals(ticker, days_back=180):
                    f'[{since:%Y%m%d} TO {date.today():%Y%m%d}]'),
         "limit": 100,
     }
+    if _fda_key():
+        params["api_key"] = _fda_key()
     r = requests.get(FDA_URL, params=params, timeout=30)
     if r.status_code == 404:  # openFDA returns 404 when nothing matches
         return []

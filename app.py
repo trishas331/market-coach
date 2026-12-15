@@ -20,6 +20,7 @@ import yfinance as yf
 
 import coach
 import learn
+import results_page
 import style
 from vaderSentiment.vaderSentiment import SentimentIntensityAnalyzer
 
@@ -138,11 +139,13 @@ all_tickers = tuple(sorted(set(tickers) | {skim_ticker, coach.BENCH}))
 header = st.container()  # the hero sentence goes above the tabs
 
 (tab_learn, tab_buy, tab_practice, tab_watch, tab_skim,
- tab_news, tab_pred, tab_cat) = st.tabs(
+ tab_news, tab_pred, tab_cat, tab_results) = st.tabs(
     ["Learn", "Before you buy", "Practice trades", "Watchlist", "Skim check",
-     "News mood", "Predictions", "Health catalysts"])
+     "News mood", "Predictions", "Health catalysts", "Results"])
 
 # These tabs work even if live prices can't load.
+with tab_results:
+    results_page.render()
 with tab_learn:
     learn.render()
 with tab_buy:

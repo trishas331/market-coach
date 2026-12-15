@@ -38,8 +38,10 @@ from sklearn.metrics import accuracy_score, roc_auc_score
 
 # ============================== SETTINGS ==============================
 
-# SEC requires a contact in the User-Agent. Put your email here.
-SEC_CONTACT = "Trisha Srikonda trisha.srikonda20@gmail.com"
+# The SEC requires a contact in the User-Agent. Set it as an environment variable,
+# never in code:   export SEC_USER_AGENT="Your Name you@example.com"
+import os
+SEC_CONTACT = os.environ.get("SEC_USER_AGENT", "")
 
 # Stocks the model learns from. More stocks = more examples to learn from.
 TRAIN_UNIVERSE = [
@@ -64,6 +66,8 @@ CACHE = Path("cache")
 
 def _sec_get(url):
     """GET from SEC with caching and polite rate limiting (SEC allows ~10/sec)."""
+    if "@" not in SEC_CONTACT:
+        raise SystemExit('Set SEC_USER_AGENT first, e.g. export SEC_USER_AGENT="Your Name you@example.com"')
     CACHE.mkdir(exist_ok=True)
     f = CACHE / (hashlib.md5(url.encode()).hexdigest() + ".txt")
     if f.exists():

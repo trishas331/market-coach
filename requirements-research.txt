@@ -1,0 +1,9 @@
+# Extra packages for the research pipeline (python run_research.py) and tests.
+# The Streamlit app itself only needs requirements.txt.
+-r requirements.txt
+duckdb>=1.1
+scipy
+scikit-learn
+matplotlib
+pytest
+scikit-learn

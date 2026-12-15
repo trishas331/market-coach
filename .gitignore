@@ -1,3 +1,17 @@
+# Python
 .venv/
-cache/
 __pycache__/
+.pytest_cache/
+
+# Raw downloads and the DuckDB file (rebuilt by run_research.py)
+data/
+cache/
+*.duckdb
+*.duckdb.wal
+
+# Secrets: never commit these
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+*.pem
