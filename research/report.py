@@ -331,7 +331,10 @@ merging same-day approvals; {int(cnt['dropped_overlapping'])} overlapping events
 - **Overlapping stocks within a month are correlated:** accuracy intervals treat each month as one observation.
 - **Data quality:** Yahoo Finance data is free but unofficial; openFDA approval dates are FDA action dates, which
   are often anticipated by the market, and big-pharma approvals are small relative to company size. CBER products
-  (most vaccines) are not in drugs@FDA, so Moderna has few or no events.
+  (most vaccines) are not in drugs@FDA, so Moderna has no events, and some newer biologics (BLAs), for example
+  many recent Janssen/J&J drugs, are missing from openFDA's Drugs@FDA data. See results/fda_sponsor_matches.csv.
+- **Insider data lag:** the SEC publishes its insider-transaction data sets quarterly with a delay, so the most
+  recent months have no insider-buying data. The model sees zero insider buys there.
 - **Costs are simplified:** a flat cost per trade, no market impact, no taxes, no cost to exit at the end.
 {README_END}"""
 

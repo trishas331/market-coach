@@ -93,16 +93,16 @@ merging same-day approvals; 6 overlapping events were dropped and
 
 | Benchmark | Window | N events | Mean CAR | 95% CI (t) | 95% CI (bootstrap) | p-value | Share positive |
 |---|---|---|---|---|---|---|---|
-| SPY | [-20, -2] | 110 | -0.39% | -1.37% to 0.60% | -1.37% to 0.55% | 0.435 | 52% |
-| SPY | [-5, +5] | 110 | 0.60% | -0.21% to 1.40% | -0.19% to 1.38% | 0.144 | 58% |
-| SPY | [-1, +1] | 110 | 0.07% | -0.40% to 0.54% | -0.39% to 0.53% | 0.776 | 55% |
-| SPY | [0, +1] | 110 | 0.10% | -0.31% to 0.51% | -0.28% to 0.53% | 0.624 | 54% |
-| SPY | [0, +5] | 110 | 0.38% | -0.24% to 0.99% | -0.23% to 0.98% | 0.230 | 50% |
-| XBI | [-20, -2] | 110 | -0.74% | -1.77% to 0.30% | -1.75% to 0.26% | 0.161 | 50% |
-| XBI | [-5, +5] | 110 | 0.49% | -0.22% to 1.20% | -0.20% to 1.18% | 0.172 | 58% |
-| XBI | [-1, +1] | 110 | 0.00% | -0.47% to 0.48% | -0.46% to 0.47% | 0.985 | 53% |
+| SPY | [-20, -2] | 110 | -0.39% | -1.37% to 0.60% | -1.38% to 0.56% | 0.435 | 52% |
+| SPY | [-5, +5] | 110 | 0.60% | -0.21% to 1.40% | -0.21% to 1.37% | 0.144 | 58% |
+| SPY | [-1, +1] | 110 | 0.07% | -0.40% to 0.54% | -0.40% to 0.53% | 0.776 | 55% |
+| SPY | [0, +1] | 110 | 0.10% | -0.31% to 0.51% | -0.29% to 0.52% | 0.624 | 54% |
+| SPY | [0, +5] | 110 | 0.38% | -0.24% to 0.99% | -0.24% to 1.00% | 0.230 | 50% |
+| XBI | [-20, -2] | 110 | -0.74% | -1.77% to 0.30% | -1.76% to 0.26% | 0.161 | 50% |
+| XBI | [-5, +5] | 110 | 0.49% | -0.22% to 1.20% | -0.20% to 1.19% | 0.172 | 58% |
+| XBI | [-1, +1] | 110 | 0.00% | -0.47% to 0.48% | -0.45% to 0.47% | 0.985 | 53% |
 | XBI | [0, +1] | 110 | 0.02% | -0.41% to 0.45% | -0.40% to 0.46% | 0.915 | 51% |
-| XBI | [0, +5] | 110 | 0.48% | -0.12% to 1.09% | -0.12% to 1.08% | 0.117 | 54% |
+| XBI | [0, +5] | 110 | 0.48% | -0.12% to 1.09% | -0.11% to 1.09% | 0.117 | 54% |
 
 ![FDA event study](results/figures/fda_caar.png)
 
@@ -134,7 +134,10 @@ merging same-day approvals; 6 overlapping events were dropped and
 - **Overlapping stocks within a month are correlated:** accuracy intervals treat each month as one observation.
 - **Data quality:** Yahoo Finance data is free but unofficial; openFDA approval dates are FDA action dates, which
   are often anticipated by the market, and big-pharma approvals are small relative to company size. CBER products
-  (most vaccines) are not in drugs@FDA, so Moderna has few or no events.
+  (most vaccines) are not in drugs@FDA, so Moderna has no events, and some newer biologics (BLAs), for example
+  many recent Janssen/J&J drugs, are missing from openFDA's Drugs@FDA data. See results/fda_sponsor_matches.csv.
+- **Insider data lag:** the SEC publishes its insider-transaction data sets quarterly with a delay, so the most
+  recent months have no insider-buying data. The model sees zero insider buys there.
 - **Costs are simplified:** a flat cost per trade, no market impact, no taxes, no cost to exit at the end.
 <!-- RESULTS:END -->
 
